@@ -822,9 +822,9 @@ Deployment
 ==========
 
 This transaction format is proposed to be deployed in the NuZSA network upgrade, together with
-the Zcash Shielded Assets protocol [#zip-0226]_ [#zip-0227]_. The NuZSA activation heights,
-the NuZSA consensus branch ID, and the final vZSA ``version`` and ``nVersionGroupId`` values are
-not yet specified.
+the Zcash Shielded Assets protocol [#zip-0226]_ [#zip-0227]_. The NuZSA consensus branch ID is
+``0xFFFF5A53``. The NuZSA activation heights, and the final vZSA ``version`` and
+``nVersionGroupId`` values, are not yet specified.
 
 Version 6 transactions MUST remain valid after NuZSA activation, so that Sapling and Orchard
 notes can still be spent and their value moved to the Ironwood pool.
