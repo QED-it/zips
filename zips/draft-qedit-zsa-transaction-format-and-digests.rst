@@ -149,10 +149,11 @@ Transaction Format
 | 4                           |``header``                    |``uint32``                                       |Contains:                                                            |
 |                             |                              |                                                 |                                                                     |
 |                             |                              |                                                 |* ``fOverwintered`` flag (bit 31, always set)                        |
-|                             |                              |                                                 |* ``version`` (bits 30 .. 0) – transaction version; the vZSA         |
-|                             |                              |                                                 |  version number is not yet assigned.                                |
+|                             |                              |                                                 |* ``version`` (bits 30 .. 0) – transaction version, MUST be the      |
+|                             |                              |                                                 |  vZSA version number given in `Deployment`_.                        |
 +-----------------------------+------------------------------+-------------------------------------------------+---------------------------------------------------------------------+
-| 4                           |``nVersionGroupId``           |``uint32``                                       |Version group ID, MUST be ``0x77777777``.                            |
+| 4                           |``nVersionGroupId``           |``uint32``                                       |Version group ID, MUST be the vZSA version group ID given in         |
+|                             |                              |                                                 |`Deployment`_.                                                       |
 +-----------------------------+------------------------------+-------------------------------------------------+---------------------------------------------------------------------+
 | 4                           |``nConsensusBranchId``        |``uint32``                                       |Consensus branch ID (nonzero).                                       |
 +-----------------------------+------------------------------+-------------------------------------------------+---------------------------------------------------------------------+
@@ -224,8 +225,6 @@ Consensus rules:
 * At least one of these MUST hold: $\mathtt{tx\_out\_count} > 0$, or ``enableOutputs`` is set in any ``flagsIronwood``.
 
 * In coinbase transactions, ``enableSpends`` and ``enableZSA`` MUST be $0$ in every ``flagsIronwood``.
-
-The ``version`` and ``nVersionGroupId`` values are provisional and subject to change.
 
 The encodings of ``tx_in`` and ``tx_out`` are unchanged since Zcash launch [#protocol-txnencoding]_
 [#zip-0225-transaction-format]_. The types introduced by this format are encoded as described below.
@@ -822,9 +821,18 @@ Deployment
 ==========
 
 This transaction format is proposed to be deployed in the NuZSA network upgrade, together with
-the Zcash Shielded Assets protocol [#zip-0226]_ [#zip-0227]_. The NuZSA consensus branch ID is
-``0xFFFF5A53``. The NuZSA activation heights, and the final vZSA ``version`` and
-``nVersionGroupId`` values, are not yet specified.
+the Zcash Shielded Assets protocol [#zip-0226]_ [#zip-0227]_, with the following values:
+
+=============================  ==============
+Value                          Assignment
+=============================  ==============
+NuZSA consensus branch ID      ``0xFFFF5A53``
+vZSA version number            ``99``
+vZSA version group ID          ``0xFFFF5A63``
+=============================  ==============
+
+The vZSA version number and version group ID are provisional and subject to change. The NuZSA
+activation heights are not yet specified.
 
 Version 6 transactions MUST remain valid after NuZSA activation, so that Sapling and Orchard
 notes can still be spent and their value moved to the Ironwood pool.
