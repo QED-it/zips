@@ -243,8 +243,10 @@ Additional Consensus Rules for the assetBurn set
 
 The other consensus rule changes for the OrchardZSA protocol are specified in ZIP 227 [#zip-0227-consensus]_.
 
-**Note:** The transparent protocol will not be changed with this ZIP to adapt to a multiple Asset structure. 
+**Note 1:** The transparent protocol will not be changed with this ZIP to adapt to a multiple Asset structure.
 This means that unless future consensus rules changes do allow it, unshielding will not be possible for Custom Assets.
+
+**Note 2:** The consensus rules together ensure that a valid transaction cannot burn assets when the $\mathsf{enableZSA}$ flag is not activated (i.e. $\mathsf{enableZSA} = 0$).
 
 Rationale for MAX_BURN_VALUE
 ````````````````````````````
