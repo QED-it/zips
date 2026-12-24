@@ -522,6 +522,7 @@ Addition to the Note Commitment Tree
 ------------------------------------
 
 If the transaction is added to the block chain, the note commitments of all the OrchardZSA Notes and the Issue Notes in the transaction are added to the note commitment tree of the associated treestate. 
+The leaf added for a note commitment $\mathsf{cm}$ is $\mathsf{Extract}_{\mathbb{P}}(\mathsf{cm})$ [#protocol-concreteextractorpallas]_.
 The order of addition to the tree is as specified below:
 
 - For each Action Group in the IronwoodZSA Bundle:
@@ -732,5 +733,6 @@ References
 .. [#protocol-orchardsend] `Zcash Protocol Specification, Version 2026.8.0 [NU6.3]. Section 4.7.3: Sending Notes (Orchard) <protocol/protocol.pdf#orchardsend>`_
 .. [#protocol-constants] `Zcash Protocol Specification, Version 2026.8.0 [NU6.3]. Section 5.3: Constants <protocol/protocol.pdf#constants>`_
 .. [#protocol-concreteprfs] `Zcash Protocol Specification, Version 2026.8.0 [NU6.3]. Section 5.4.2: Pseudo Random Functions <protocol/protocol.pdf#concreteprfs>`_
+.. [#protocol-concreteextractorpallas] `Zcash Protocol Specification, Version 2026.8.0 [NU6.3]. Section 5.4.9.7: Coordinate Extractor for Pallas <protocol/protocol.pdf#concreteextractorpallas>`_
 .. [#protocol-concretegrouphashpallasandvesta] `Zcash Protocol Specification, Version 2026.8.0 [NU6.3]. Section 5.4.9.8: Group Hash into Pallas and Vesta <protocol/protocol.pdf#concretegrouphashpallasandvesta>`_
 .. [#petnames] `An Introduction to Petname Systems. Marc Stiegler, updated June 2010. <HTTP://www.skyhunter.com/marcs/petnames/IntroPetNames.html>`_
