@@ -327,7 +327,8 @@ An Issue Note is a tuple $(\mathsf{d}, \mathsf{pk_d}, \mathsf{v}, \mathsf{AssetB
 - $\mathsf{AssetBase}: \mathbb{P}^*$ is the Asset Base corresponding to the ZSA being issued in the Issue Note.
 - $\text{ρ}: \mathbb{F}_{q_{\mathbb{P}}}$ is used to derive the nullifier of the note, and is computed as in `Computation of ρ`_.
 - $\mathsf{rseed}: \mathbb{B}^{[\mathbb{Y}^{32}]}$ MUST be sampled uniformly at random by the issuer.
-  If the note commitment of the resulting Issue Note is $\bot$, the issuer MUST sample a new $\mathsf{rseed}$
+  If $\mathsf{H^{esk,Orchard}_{rseed}}(\mathsf{I2LEOSP}_{256}(\text{ρ})) = 0$ [#protocol-orchardsend]_ or the note commitment
+  of the resulting Issue Note is $\bot$, the issuer MUST sample a new $\mathsf{rseed}$
   (see `Specification: Consensus Rule Changes`_).
 
 An Issue Note is specified by the field encodings in ``IssueNoteDescription``
@@ -513,6 +514,7 @@ If the transaction contains an issuance bundle:
 
     - The $\text{ρ}$ field of the issue note MUST have been computed as described in the `Computation of ρ`_ section.
     - It MUST be the case that $\mathsf{issued\_assets}_{\mathsf{OUT}}.\mathsf{balance} + \mathsf{v}_j \leq \mathsf{MAX\_ISSUE}$, where $\mathsf{v}_j$ is the value of $\mathsf{note}_j$. The node then MUST update $\mathsf{issued\_assets}_{\mathsf{OUT}}.\mathsf{balance} = \mathsf{issued\_assets}_{\mathsf{OUT}}.\mathsf{balance} + \mathsf{v}_j$.
+    - It MUST be the case that $\mathsf{H^{esk,Orchard}_{rseed}}(\mathsf{I2LEOSP}_{256}(\text{ρ})) \neq 0$ [#protocol-orchardsend]_.
     - The node MUST compute the note commitment, $\mathsf{cm}_{\mathsf{i,j}}$, of $\mathsf{note}_j$ as specified in the `Issue Note`_ section. It MUST NOT be $\bot$.
   - If $\mathsf{finalize} = 1$ within the ``flagsIssuance`` field of ``IssueAction``, the node MUST set $\mathsf{issued\_assets}_{\mathsf{OUT}}(\mathsf{AssetBase}).\mathsf{final} = 1$.
 
