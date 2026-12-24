@@ -241,13 +241,12 @@ Additional Consensus Rules for the assetBurn set
 1. It MUST be the case that for every $(\mathsf{AssetBase}, \mathsf{v}) \in \mathsf{assetBurn}, \mathsf{AssetBase} \neq \mathcal{V}^{\mathsf{Orchard}}$. That is, the Native Asset is not allowed to be burnt by this mechanism.
 2. It MUST be that for every $(\mathsf{AssetBase}, \mathsf{v}) \in \mathsf{assetBurn}, \mathsf{v} > 0$ and $\mathsf{v} \leq \mathsf{MAX\_BURN\_VALUE}$.
 3. There MUST be no duplication of Custom Assets in the $\mathsf{assetBurn}$ set. That is, every $\mathsf{AssetBase}$ has at most one entry in $\mathsf{assetBurn}$.
+4. If $\mathsf{enableZSA} = 0$ for an Action Group [#draft-qedit-zsa-transaction-format-and-digests]_, its $\mathsf{assetBurn}$ set MUST be empty.
 
 The other consensus rule changes for the OrchardZSA protocol are specified in ZIP 227 [#zip-0227-consensus]_.
 
-**Note 1:** The transparent protocol will not be changed with this ZIP to adapt to a multiple Asset structure.
+**Note:** The transparent protocol will not be changed with this ZIP to adapt to a multiple Asset structure.
 This means that unless future consensus rules changes do allow it, unshielding will not be possible for Custom Assets.
-
-**Note 2:** The consensus rules together ensure that a valid transaction cannot burn assets when the $\mathsf{enableZSA}$ flag is not activated (i.e. $\mathsf{enableZSA} = 0$).
 
 Rationale for MAX_BURN_VALUE
 ````````````````````````````
