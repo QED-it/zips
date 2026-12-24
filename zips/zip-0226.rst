@@ -163,7 +163,7 @@ The OrchardZSA note plaintext also includes the Asset Base $\mathsf{asset\_base}
 
 The encoding of IronwoodZSA bundles, including the explicit encoding of the OrchardZSA note plaintext, is specified in the ZSA transaction format [#draft-qedit-zsa-transaction-format-and-digests]_.
 
-When § 4.7.3 'Sending Notes (Orchard)' [#protocol-orchardsend]_ or § 4.8.3 'Dummy Notes (Orchard)' [#protocol-orcharddummynotes]_ are invoked directly or indirectly in the computation of $\text{ρ}$ and $\text{ψ}$ for an OrchardZSA note, $\mathsf{leadByte}$ MUST be set to $\mathtt{0xF0}$.
+When § 4.7.3 'Sending Notes (Orchard)' [#protocol-orchardsend]_ or § 4.8.3 'Dummy Notes (Orchard)' [#protocol-orcharddummynotes]_ are invoked directly or indirectly in the computation of $\text{ψ}$ and $\mathsf{rcm}$ for an OrchardZSA note, $\mathsf{leadByte}$ MUST be set to $\mathtt{0xF0}$.
 
 The explicit order of addition of the note commitments to the note commitment tree is specified in ZIP 227 [#zip-0227-note-commitment-order]_.
 
