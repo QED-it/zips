@@ -340,7 +340,11 @@ Let $\mathsf{Note^{Issue}}$ be the type of an Issue Note, i.e.
 
     \mathsf{Note^{Issue}} := \mathbb{B}^{[\ell_{\mathsf{d}}]} \times \mathsf{KA}^{\mathsf{Orchard}}.\mathsf{Public} \times \{0 .. 2^{\ell_{\mathsf{value}}} - 1\} \times \mathbb{P}^* \times \mathbb{F}_{q_{\mathbb{P}}} \times \mathbb{B}^{[\mathbb{Y}^{32}]}. 
 
-For the computation of the note commitment of an Issue Note, the components $\text{ψ}$ and $\mathsf{rcm}$, and from them the note commitment $\mathsf{cm}$, are derived in the same way as for an OrchardZSA note with $\mathsf{leadByte} = \mathtt{0xF0}$ [#zip-0226-note-structure-and-commitment]_.
+The note commitment $\mathsf{cm}$ of an Issue Note is derived as follows, where $\underline{\text{ρ}} := \mathsf{I2LEOSP}_{256}(\text{ρ})$; $\mathsf{g}\star_{\mathsf{d}}$, $\mathsf{pk}\star_{\mathsf{d}}$ and $\mathsf{H^{\text{ψ},Orchard}}$ are as defined in §4.7.3 ‘Sending Notes (Orchard)’ [#protocol-orchardsend]_; and $\mathsf{asset\_base}$, $\mathsf{H^{rcm,OrchardZSA}}$ and $\mathsf{NoteCommit^{OrchardZSA}}$ are as defined in ZIP 226 [#zip-0226-note-structure-and-commitment]_:
+
+- $\text{ψ} := \mathsf{H^{\text{ψ},Orchard}_{rseed}}(\underline{\text{ρ}})$
+- $\mathsf{rcm} := \mathsf{H^{rcm,OrchardZSA}_{rseed}}(\mathsf{g}\star_{\mathsf{d}}, \mathsf{pk}\star_{\mathsf{d}}, \mathsf{v}, \underline{\text{ρ}}, \text{ψ}, \mathsf{asset\_base})$
+- $\mathsf{cm} := \mathsf{NoteCommit^{OrchardZSA}_{rcm}}(\mathsf{g}\star_{\mathsf{d}}, \mathsf{pk}\star_{\mathsf{d}}, \mathsf{v}, \text{ρ}, \text{ψ}, \mathsf{AssetBase})$
 
 The note commitments of Issue Notes will be added to the note commitment tree as any other shielded note when the transaction issuing the Asset is included on chain.
 This prevents future usage of the note from being linked to the issuance transaction, as the nullifier key is not known to the validators and chain observers.
@@ -497,7 +501,6 @@ If the transaction contains an issuance bundle:
 
   - Every ``IssueNoteDescription`` in the ``IssueAction`` MUST be a valid field encoding as defined in [#draft-qedit-zsa-transaction-format-and-digests]_.
   - Let an Issue Note (with type $\mathsf{Note^{Issue}}$) be constructed from the fields of each ``IssueNoteDescription``, with the $\mathsf{AssetBase}$ derived from the ``assetDescHash`` field of the ``IssueAction`` and the ``issuer`` field of the issuance bundle, as described in the `Specification: Asset Identifier, Asset Digest, and Asset Base`_ section. 
-  - The note commitment of each such Issue Note, computed as specified in the `Issue Note`_ section, MUST NOT be $\bot$.
   - It MUST be the case that $\mathsf{issued\_assets}_{\mathsf{OUT}}(\mathsf{AssetBase}).\mathsf{final} \neq 1$.
   - If $\mathtt{nNotes} = 0$, then $\mathsf{finalize}$ MUST be $1$ and $\mathsf{issued\_assets}_{\mathsf{OUT}}(\mathsf{AssetBase}).\mathsf{note_{ref}}$ MUST NOT be $\bot$.
   - If $\mathsf{issued\_assets}_{\mathsf{OUT}}(\mathsf{AssetBase}).\mathsf{note_{ref}} = \bot$, then let $\mathsf{new\_note_{ref}}$ be the first Issue Note in the Issuance Action.
@@ -510,7 +513,7 @@ If the transaction contains an issuance bundle:
 
     - The $\text{ρ}$ field of the issue note MUST have been computed as described in the `Computation of ρ`_ section.
     - It MUST be the case that $\mathsf{issued\_assets}_{\mathsf{OUT}}.\mathsf{balance} + \mathsf{v}_j \leq \mathsf{MAX\_ISSUE}$, where $\mathsf{v}_j$ is the value of $\mathsf{note}_j$. The node then MUST update $\mathsf{issued\_assets}_{\mathsf{OUT}}.\mathsf{balance} = \mathsf{issued\_assets}_{\mathsf{OUT}}.\mathsf{balance} + \mathsf{v}_j$.
-    - The node MUST compute the note commitment, $\mathsf{cm}_{\mathsf{i,j}}$, of the Issue Note as specified in the `Issue Note`_ section, that is, using $\mathsf{NoteCommit^{OrchardZSA}}$ [#zip-0226-note-structure-and-commitment]_ with $\text{ψ}$ and $\mathsf{rcm}$ derived as for $\mathsf{leadByte} = \mathtt{0xF0}$.
+    - The node MUST compute the note commitment, $\mathsf{cm}_{\mathsf{i,j}}$, of $\mathsf{note}_j$ as specified in the `Issue Note`_ section. It MUST NOT be $\bot$.
   - If $\mathsf{finalize} = 1$ within the ``flagsIssuance`` field of ``IssueAction``, the node MUST set $\mathsf{issued\_assets}_{\mathsf{OUT}}(\mathsf{AssetBase}).\mathsf{final} = 1$.
 
 The Action Groups and the ``IssueNoteDescription`` encoding used by these rules are specified in the ZSA transaction format [#draft-qedit-zsa-transaction-format-and-digests]_.
@@ -726,6 +729,7 @@ References
 .. [#protocol-notes] `Zcash Protocol Specification, Version 2026.8.0 [NU6.3]. Section 3.2: Shielded Pools and Notes <protocol/protocol.pdf#notes>`_
 .. [#protocol-abstractsig] `Zcash Protocol Specification, Version 2026.8.0 [NU6.3]. Section 4.1.7: Signature <protocol/protocol.pdf#abstractsig>`_
 .. [#protocol-orchardkeycomponents] `Zcash Protocol Specification, Version 2026.8.0 [NU6.3]. Section 4.2.3: Orchard Key Components <protocol/protocol.pdf#orchardkeycomponents>`_
+.. [#protocol-orchardsend] `Zcash Protocol Specification, Version 2026.8.0 [NU6.3]. Section 4.7.3: Sending Notes (Orchard) <protocol/protocol.pdf#orchardsend>`_
 .. [#protocol-constants] `Zcash Protocol Specification, Version 2026.8.0 [NU6.3]. Section 5.3: Constants <protocol/protocol.pdf#constants>`_
 .. [#protocol-concreteprfs] `Zcash Protocol Specification, Version 2026.8.0 [NU6.3]. Section 5.4.2: Pseudo Random Functions <protocol/protocol.pdf#concreteprfs>`_
 .. [#protocol-concretegrouphashpallasandvesta] `Zcash Protocol Specification, Version 2026.8.0 [NU6.3]. Section 5.4.9.8: Group Hash into Pallas and Vesta <protocol/protocol.pdf#concretegrouphashpallasandvesta>`_

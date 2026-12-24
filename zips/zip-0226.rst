@@ -176,8 +176,7 @@ where $\mathsf{pre\_rcm} = [\mathtt{0x0E}] \,||\, \mathsf{LEBS2OSP}_{256}(\maths
 
 For $\mathsf{leadByte} = \mathtt{0xF0}$, $\mathsf{Derive\_rcm^{Orchard}_{rseed}}$ of ZIP 2005 [#zip-2005]_ returns $\mathsf{H^{rcm,OrchardZSA}_{rseed}}(\mathsf{g}\star_{\mathsf{d}}, \mathsf{pk}\star_{\mathsf{d}}, \mathsf{v}, \underline{\text{ρ}}, \text{ψ}, \mathsf{asset\_base})$.
 
-Issue Notes [#zip-0227-issue-note]_ are not encrypted and have no $\mathsf{leadByte}$.
-Their $\text{ψ}$ and $\mathsf{rcm}$ are derived as for $\mathsf{leadByte} = \mathtt{0xF0}$, so $\mathsf{rcm}$ of an Issue Note is also $\mathsf{H^{rcm,OrchardZSA}_{rseed}}(\mathsf{g}\star_{\mathsf{d}}, \mathsf{pk}\star_{\mathsf{d}}, \mathsf{v}, \underline{\text{ρ}}, \text{ψ}, \mathsf{asset\_base})$, as specified in ZIP 227 [#zip-0227-issue-note]_.
+Issue Notes are not encrypted and have no $\mathsf{leadByte}$. They also use $\mathsf{H^{rcm,OrchardZSA}}$, as specified in ZIP 227 [#zip-0227-issue-note]_.
 
 Rationale for Note Commitment
 `````````````````````````````
